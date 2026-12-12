@@ -1,4 +1,6 @@
-# BOM — Pseudo Metal Zone V1
+# BOM — Pseudo Metal Zone V1 / revisão V1.1
+
+> Revisão de 2026-12-12: a especificação de eletrolítico polarizado na saída foi corrigida. Ver [CAPACITOR_REVIEW.md](CAPACITOR_REVIEW.md).
 
 Arquivo consolidado para compra e conferência de componentes da PCB V1.
 
@@ -21,7 +23,7 @@ Para encontrar componentes de uma seção específica do circuito, consulte:
 | Estágio B (ganho) | P_GAIN, R_LIMIT_GAIN, R_STAGE2_REF | Potenciômetros, Resistores |
 | Clipping | C_CLIP_IN, D_CLIP_A/B/C | Capacitores filme, Diodos |
 | Anti-fizz | R_FIZZ, C_FIZZ | Resistores, Capacitores filme |
-| Volume e saída | P_VOLUME, C_OUTPUT_COUPLING | Potenciômetros, Capacitores eletrolíticos |
+| Volume e saída | P_VOLUME, C_OUTPUT_COUPLING | Potenciômetros, Capacitor de saída não polarizado |
 | Indicação | LED_POWER, R_LED | LED, Resistores |
 
 ---
@@ -95,13 +97,20 @@ Comprar como **capacitor filme/poliéster box THT com passo 5 mm**. Tensão de 5
 |---|---:|---|---:|---|---|---|
 | C_OPAMP_DECOUPLING1 | 100nF | 104 | 1 | Disc D5 W2.5 P2.50 | Cerâmico disco 100nF P2.5mm | Deve ficar próximo do RC4558, entre pino 8 e pino 4 |
 
-### Capacitores eletrolíticos
+### Capacitor de saída não polarizado — revisão V1.1
+
+| Referência | Valor | Qtde | Comprar como | Montagem na PCB V1 |
+|---|---|---|---|---|
+| C_OUTPUT_COUPLING1 | 1 µF | 1 | Filme/poliéster 63 V ou bipolar de tensão adequada | Footprint existente CP radial D5/P2mm; conferir espaço e adaptar terminais, isolados e fixados |
+
+Não usar eletrolítico polarizado comum nesta posição: não há polarização DC positiva garantida. O símbolo Device:C é não polarizado; o footprint antigo foi preservado para compatibilidade com a placa existente. A marca + não define orientação para capacitor de filme. Não fazer ponte entre os terminais.
+
+### Capacitores eletrolíticos — alimentação e VREF
 
 Comprar como **eletrolítico radial THT, diâmetro 5 mm, passo 2 mm**.
 
 | Referência | Valor | Qtde | Footprint | Comprar como | Observações |
 |---|---:|---:|---|---|---|
-| C_OUTPUT_COUPLING1 | 1uF | 1 | CP Radial D5 P2.00 | 1uF 16V ou 25V radial D5/P2 | Saída; bloqueia DC residual |
 | C_POWER_FILTER1, C_VREF_FILTER1 | 100uF | 2 | CP Radial D5 P2.00 | 100uF 16V radial D5/P2 | Filtro alimentação e VREF |
 
 **Atenção:** 100uF 25V pode servir se o corpo for D5mm. 100uF 50V geralmente é maior e deve ser evitado. Procurar por `100uF 16V 5x11mm radial P2mm`.
@@ -170,7 +179,7 @@ Esses valores ajudam nos testes futuros, caso a V1 precise de ajuste após testa
 | C_INPUT_COUPLING1 | 1 | 100nF | C_Rect_L7.2mm_W2.5mm_P5.00mm | Filme box P5mm |
 | C_INTERSTAGE1 | 1 | 10nF | C_Rect_L7.2mm_W2.5mm_P5.00mm | Filme box P5mm |
 | C_OPAMP_DECOUPLING1 | 1 | 100nF | C_Disc_D5.0mm_W2.5mm_P2.50mm | Cerâmico P2.5mm |
-| C_OUTPUT_COUPLING1 | 1 | 1uF | CP_Radial_D5.0mm_P2.00mm | Eletrolítico radial D5/P2 |
+| C_OUTPUT_COUPLING1 | 1 | 1uF | CP_Radial_D5.0mm_P2.00mm (footprint V1 preservado) | Revisão V1.1: filme/poliéster ou bipolar; adaptar mecanicamente |
 | C_POWER_FILTER1, C_VREF_FILTER1 | 2 | 100uF | CP_Radial_D5.0mm_P2.00mm | Eletrolítico radial D5/P2, preferir 16V 5x11mm |
 | DC_IN1 | 1 | POWER_SW | PinHeader_1x02_P2.54mm_Vertical | Header/fio para alimentação |
 | D_CLIP_A1, D_CLIP_B1, D_CLIP_C1 | 3 | 1N4148 | D_DO-35_SOD27_P7.62mm_Horizontal | 1N4148 axial THT vidro |

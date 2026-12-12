@@ -4,12 +4,7 @@
 	(generator_version "10.0")
 	(uuid "3b9e02ad-9f03-4f8e-b4a3-1239edab769c")
 	(paper "A3")
-	(title_block
-		(title "PSEUDO METAL ZONE")
-		(date "2026-06-10")
-		(rev "V1")
-		(comment 1 "\nExperimental RC4558 Distortion Platform")
-	)
+	(title_block (title "PSEUDO METAL ZONE") (date "2026-12-12") (rev "V1.1") (comment 1 "\nExperimental RC4558 Distortion Platform") (comment 2 "Output coupling: 1uF non-polar; retained P2mm footprint requires fit check."))
 	(lib_symbols
 		(symbol "Amplifier_Operational:RC4558"
 			(pin_names
@@ -3788,16 +3783,7 @@
 		)
 		(uuid "598b255b-d524-44a0-9931-79513483bfb6")
 	)
-	(label "INPUT"
-		(at 91.44 175.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "60b38fff-599c-4ad2-b7a0-9c1f3fcaf266")
-	)
+	(label "INPUT_BUFFER" (at 91.44 175.26 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "60b38fff-599c-4ad2-b7a0-9c1f3fcaf266"))
 	(label "VREF"
 		(at 219.71 162.56 0)
 		(effects
@@ -3818,16 +3804,7 @@
 		)
 		(uuid "98857625-d59b-451a-95a5-f88b859d9ccc")
 	)
-	(label "OUTPUT"
-		(at 341.63 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b56a7129-5f9a-487b-8bdc-157902bd92c4")
-	)
+	(label "VOL_WIPER" (at 341.63 116.84 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b56a7129-5f9a-487b-8bdc-157902bd92c4"))
 	(label "VREF"
 		(at 59.69 214.63 0)
 		(effects

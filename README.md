@@ -1,5 +1,7 @@
 # Pseudo Metal Zone
 
+> **Revisão V1.1 — 2026-12-12:** capacitor de saída de 1 µF especificado como não polarizado; redes de entrada e saída corrigidas sem alteração do cobre. O jumper entre JMP_9V_A e JMP_9V_B é obrigatório. Veja [a revisão de montagem](docs/CAPACITOR_REVIEW.md).
+
 Pedal de distorção/fuzz pesado baseado em **RC4558/JRC4558**, desenvolvido em protoboard e depois convertido para **PCB V1 em KiCad**.
 
 A ideia é chegar em uma distorção agressiva para baixo/guitarra, inspirada de forma conceitual no Boss Metal Zone e em timbres de hard rock/nu metal, mas com um circuito simples, compreendido estágio por estágio, usando componentes THT e um único CI dual op-amp.
@@ -226,7 +228,7 @@ terminal 3 = GND
 terminal 2 = saída
 ```
 
-`C_OUTPUT_COUPLING = 1uF` foi mantido na V1 para bloquear DC residual antes do jack de saída.
+`C_OUTPUT_COUPLING = 1uF` foi mantido para bloquear DC residual antes do jack de saída. Na revisão V1.1, usar filme/poliéster ou bipolar: este ponto não tem polarização DC positiva garantida para um eletrolítico comum. A placa V1 mantém o footprint radial de passo 2 mm; conferir espaço e adaptar terminais isolados, sem mudar as trilhas.
 
 ## Indicação e proteção
 
@@ -278,7 +280,7 @@ Valor do resistor:
 | Capacitor anti-fizz | C_FIZZ | 3.3nF (3n3) filme P5mm |
 | **Volume e saída** | | |
 | Volume master | P_VOLUME | 100k potenciômetro log |
-| Acoplamento saída | C_OUTPUT_COUPLING | 1uF eletrolítico |
+| Acoplamento saída | C_OUTPUT_COUPLING | 1uF filme/poliéster ou bipolar, não polarizado; adaptar ao footprint P2mm da V1 |
 | **Indicação** | | |
 | LED indicador | LED_POWER | 5mm THT |
 | Resistor LED | R_LED | 2.2k |

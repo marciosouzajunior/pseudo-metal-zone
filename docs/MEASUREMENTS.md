@@ -1,5 +1,7 @@
 # Medições e testes
 
+> Nota de revisão V1.1 (2026-12-12): estes registros históricos de áudio não incluem medição DC nos dois terminais do capacitor de saída e não validam o uso de eletrolítico polarizado nessa posição. Usar 1 µF não polarizado conforme [BOM.md](BOM.md). Os dados dos ensaios abaixo foram preservados.
+
 Medições coletadas durante o desenvolvimento do Pseudo Metal Zone em protoboard e na preparação da PCB V1.
 
 > **Leia primeiro**: [README.md](../README.md) para entender a arquitetura.  
