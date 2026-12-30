@@ -2,6 +2,8 @@
 
 > **Revisão V1.1 — 2026-12-12:** capacitor de saída de 1 µF especificado como não polarizado; redes de entrada e saída corrigidas sem alteração do cobre. O jumper entre JMP_9V_A e JMP_9V_B é obrigatório. Veja [a revisão de montagem](docs/CAPACITOR_REVIEW.md).
 
+> **Montagem V1 — 2026-12-30:** VREF confirmado em bancada; detectado espelhamento da pinagem do RC4558 devido à montagem do soquete na face oposta à prevista no layout. Terminais do CI dobrados no sentido inverso e encapsulamento montado invertido, com aparência de encaixe correto. Validação elétrica e de áudio ainda pendentes. Veja [a nota de montagem V1](#ocorrência-de-montagem-v1--2026-12-30).
+
 Pedal de distorção/fuzz pesado baseado em **RC4558/JRC4558**, desenvolvido em protoboard e depois convertido para **PCB V1 em KiCad**.
 
 A ideia é chegar em uma distorção agressiva para baixo/guitarra, inspirada de forma conceitual no Boss Metal Zone e em timbres de hard rock/nu metal, mas com um circuito simples, compreendido estágio por estágio, usando componentes THT e um único CI dual op-amp.
@@ -370,10 +372,22 @@ A PCB V1 foi pensada como placa experimental de face simples/THT, com alguns pon
 
 - Camadas: 1.
 - Dimensão aproximada: 62,65 mm × 61,8 mm.
-- O silk fica do lado dos componentes.
+- Na placa V1 fabricada, a serigrafia ficou no lado do cobre/soldas; os componentes foram inseridos pelo lado oposto. Isso espelhou a pinagem do soquete DIP-8 em relação à montagem prevista no CAD.
 - Jumpers podem cruzar trilhas, mas devem ser feitos com fio isolado quando passarem por cima de cobre/trilhas.
 - Jumpers no lado dos componentes não devem encostar em trilhas expostas.
 - Conferir especialmente jumpers que cruzam VREF, +9V ou saídas de estágio.
+
+### Ocorrência de montagem V1 — 2026-12-30
+
+**Status:** adaptação mecânica realizada; validação elétrica e funcional pendentes.
+
+- A primeira PCB de uma camada foi parcialmente montada. A alimentação de referência VREF foi confirmada pelo responsável pela bancada (valor exato não registrado).
+- O soquete do RC4558 foi instalado na face oposta àquela prevista pelo footprint. Com a orientação convencional do CI, os pinos ficam espelhados: 1 ↔ 8, 2 ↔ 7, 3 ↔ 6, 4 ↔ 5. Girar o encapsulamento 180° não corrige um espelhamento.
+- Solução aplicada ao protótipo: os oito terminais do RC4558 foram dobrados no sentido inverso para permitir sua instalação com a face de identificação voltada para a PCB (montagem invertida). O responsável relatou que o encaixe ficou aparentemente correto. A numeração elétrica do CI não muda.
+- Antes de energizar: conferir os oito terminais conforme a pinagem original, verificar se há trincas, contato entre pernas ou mau encaixe, e medir a alimentação no soquete sem o CI (pino elétrico 8 = +9 V; pino elétrico 4 = GND). Verificar ausência de curto entre alimentação e GND.
+- Após completar o circuito e energizar com corrente limitada, confirmar VREF, polarização dos estágios em repouso, ausência de aquecimento anormal e funcionamento do áudio. Não considerar a adaptação validada antes dessas verificações.
+- Correção recomendada para próxima revisão: projetar montagem convencional de componentes na face frontal e soldas no verso, preferencialmente com duas camadas e furos metalizados. Se mantida uma camada, configurar corretamente o lado dos footprints e do cobre para o processo de fabricação. Conferir vista 3D, pinagem, serigrafia e Gerbers antes de fabricar.
+- Não houve alteração do esquema, das trilhas nem dos Gerbers nesta ocorrência. A adaptação é um retrabalho físico específico da V1, não uma especificação definitiva.
 
 ### Estratégia de layout
 
@@ -456,7 +470,7 @@ gerbers/
    - GND no pino 4 do soquete.
    - VREF próximo de 4,5 V.
 3. Conferir se não há curto entre +9V e GND.
-4. Inserir o 4558 no soquete.
+4. Conferir a correspondência elétrica de todos os oito pinos e a orientação física (na V1, ver nota de montagem acima); somente então inserir o 4558 com a alimentação desligada.
 5. Testar áudio limpo em ganho baixo.
 6. Testar ganho progressivamente.
 7. Medir saída do estágio A, entrada do estágio B, CLIP_NODE e saída final.
